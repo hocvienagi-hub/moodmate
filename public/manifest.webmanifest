@@ -1,0 +1,28 @@
+{
+  "id": "/",
+  "name": "MoodMate – Lắng nghe cảm xúc, đồng hành cùng bạn",
+  "short_name": "MoodMate",
+  "description": "Ứng dụng chăm sóc sức khỏe tinh thần học đường dành cho học sinh THCS và THPT: check-in cảm xúc, nhật ký riêng tư, góc âm nhạc và trợ lý MoodMate AI.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#F8F4FF",
+  "theme_color": "#6B4EE6",
+  "categories": ["education", "health", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Check-in cảm xúc", "short_name": "Check-in", "url": "/?page=checkin", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Nhật ký của tôi", "short_name": "Nhật ký", "url": "/?page=journal", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Trợ lý MoodMate AI", "short_name": "MoodMate AI", "url": "/?page=ai", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Bạn không đơn độc", "short_name": "Hỗ trợ", "url": "/?page=support", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
