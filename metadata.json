@@ -1,0 +1,6 @@
+{
+  "name": "MoodMate",
+  "description": "Lắng nghe cảm xúc – Đồng hành cùng bạn. Ứng dụng chăm sóc sức khỏe tinh thần học đường dành cho học sinh THCS và THPT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
