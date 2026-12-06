@@ -1,0 +1,605 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F8F4FF;
+  --color-surface: #FFFFFF;
+  --color-lavender-soft: #F3EFFB;
+  --color-lavender-tint: #EAE2FA;
+  --color-blush-soft: #FDF2F6;
+  --color-blush-tint: #FBE4EE;
+  --color-periwinkle-soft: #EEF2FD;
+  --color-ink: #1F1B2E;
+  --color-ink-muted: #5C5470;
+  --color-accent: #6B4EE6;
+  --color-accent-hover: #583BD1;
+  --color-care: #D1477A;
+  --color-care-hover: #B83566;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, textarea, select {
+    outline-color: var(--color-accent);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   Radiant Pastel Starlight & Prismatic Glass ("Lung Linh Rực Rỡ")
+   ========================================================= */
+
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.56;
+  }
+  50% {
+    transform: translate3d(32px, -22px, 0) scale(1.09);
+    opacity: 0.82;
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    transform: scale(0.68) rotate(0deg);
+    opacity: 0.32;
+  }
+  50% {
+    transform: scale(1.3) rotate(16deg);
+    opacity: 1;
+  }
+}
+
+@keyframes bokehFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(12px, -18px, 0) scale(1.16);
+    opacity: 0.9;
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-24deg) scaleX(0.3);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  26% {
+    transform: translate3d(340px, 150px, 0) rotate(-24deg) scaleX(1);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(340px, 150px, 0) rotate(-24deg) scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes clickSparkleBurst {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.35) rotate(0deg);
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(calc(-50% + var(--dx)), calc(-50% + var(--dy)), 0) scale(1.15) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes brandShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shimmerSweep {
+  0%, 72% {
+    transform: translateX(-140%);
+  }
+  100% {
+    transform: translateX(160%);
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(68px);
+  will-change: transform, opacity;
+  animation: auroraDrift 14s ease-in-out infinite;
+}
+
+.aurora-orb-1 {
+  top: -120px;
+  left: -80px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(154, 123, 255, 0.46) 0%, rgba(196, 181, 253, 0.14) 68%, transparent 100%);
+}
+
+.aurora-orb-2 {
+  top: 10%;
+  right: -110px;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.38) 0%, rgba(251, 207, 232, 0.12) 68%, transparent 100%);
+  animation-delay: -4.5s;
+  animation-duration: 16s;
+}
+
+.aurora-orb-3 {
+  bottom: -140px;
+  left: 34%;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.36) 0%, rgba(199, 210, 254, 0.12) 68%, transparent 100%);
+  animation-delay: -9s;
+  animation-duration: 18s;
+}
+
+.aurora-orb-4 {
+  top: 38%;
+  left: 46%;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.24) 0%, rgba(251, 191, 36, 0.06) 65%, transparent 100%);
+  animation-delay: -2.2s;
+  animation-duration: 15s;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 130px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.95) 65%, #FDE68A 100%);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
+  will-change: transform, opacity;
+  animation: shootingStar 11s ease-out infinite;
+}
+
+.shooting-star-1 {
+  top: 12%;
+  left: 18%;
+  animation-delay: 1.5s;
+}
+
+.shooting-star-2 {
+  top: 26%;
+  left: 56%;
+  animation-delay: 6.8s;
+  animation-duration: 13s;
+}
+
+.bokeh-float {
+  will-change: transform, opacity;
+  animation: bokehFloat 8s ease-in-out infinite;
+}
+
+.starlight-twinkle {
+  will-change: transform, opacity;
+  animation: starTwinkle 4s ease-in-out infinite;
+}
+
+.click-sparkle {
+  will-change: transform, opacity;
+  animation: clickSparkleBurst 640ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-page-enter {
+  animation: pageFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 11s linear infinite;
+}
+
+/* Prismatic pearlescent frosted glass cards */
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(252, 249, 255, 0.84) 60%,
+    rgba(255, 246, 252, 0.86) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(226, 214, 252, 0.95);
+  box-shadow:
+    0 12px 34px -14px rgba(107, 78, 230, 0.16),
+    0 4px 14px -6px rgba(236, 72, 153, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+}
+
+.glass-card-interactive {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(250, 246, 255, 0.85) 55%,
+    rgba(255, 245, 252, 0.86) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(226, 214, 252, 0.95);
+  box-shadow:
+    0 10px 28px -14px rgba(107, 78, 230, 0.15),
+    0 4px 12px -6px rgba(236, 72, 153, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-interactive::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.85), rgba(244, 114, 182, 0.85), rgba(251, 191, 36, 0.7), transparent);
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.glass-card-interactive:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.97);
+  border-color: rgba(196, 167, 255, 0.98);
+  box-shadow:
+    0 20px 40px -14px rgba(107, 78, 230, 0.28),
+    0 8px 22px -10px rgba(236, 72, 153, 0.2),
+    0 0 0 1px rgba(233, 213, 255, 0.8),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.glass-card-interactive:hover::before {
+  opacity: 1;
+}
+
+/* Radiant iridescent hero card with prismatic rim */
+.hero-aurora-card {
+  position: relative;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(243, 234, 255, 0.9) 42%,
+    rgba(253, 236, 247, 0.9) 76%,
+    rgba(254, 247, 230, 0.9) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(218, 200, 255, 0.96);
+  box-shadow:
+    0 20px 46px -16px rgba(107, 78, 230, 0.24),
+    0 10px 26px -14px rgba(236, 72, 153, 0.18),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.hero-aurora-card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 12%;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #A78BFA, #F472B6, #FBBF24, transparent);
+  pointer-events: none;
+}
+
+/* Prismatic image halo frame */
+.prismatic-frame {
+  background: linear-gradient(135deg, #C4B5FD 0%, #F9A8D4 48%, #FDE68A 78%, #93C5FD 100%);
+  background-size: 200% 200%;
+  animation: brandShimmer 8s ease infinite;
+  box-shadow:
+    0 20px 44px -16px rgba(107, 78, 230, 0.34),
+    0 8px 24px -12px rgba(236, 72, 153, 0.26);
+}
+
+/* Radiant primary action button with gentle automatic light-sweep sheen */
+.btn-luminous {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #5E3FE8 0%, #8B5CF6 48%, #EC4899 100%);
+  background-size: 160% 160%;
+  color: #FFFFFF;
+  box-shadow:
+    0 12px 28px -8px rgba(139, 92, 246, 0.62),
+    0 4px 14px -4px rgba(236, 72, 153, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-position 320ms ease;
+}
+
+.btn-luminous::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 80%
+  );
+  animation: shimmerSweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn-luminous:hover {
+  transform: translateY(-2px);
+  background-position: 100% 50%;
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 34px -8px rgba(139, 92, 246, 0.72),
+    0 8px 20px -6px rgba(236, 72, 153, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn-luminous:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Animated shimmering brand wordmark gradient */
+.text-brand-luminous {
+  background: linear-gradient(110deg, #4C2EC2 0%, #8B5CF6 34%, #EC4899 66%, #F59E0B 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brandShimmer 7s ease-in-out infinite;
+}
+
+/* Custom radiant pastel range slider */
+input[type="range"].mood-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].mood-slider::-webkit-slider-runnable-track {
+  height: 9px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #C4B5FD 0%, #F472B6 55%, #FBBF24 100%);
+  box-shadow: inset 0 1px 2px rgba(31, 27, 46, 0.08);
+}
+
+input[type="range"].mood-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #6B4EE6 0%, #EC4899 100%);
+  border: 3px solid #FFFFFF;
+  box-shadow:
+    0 0 0 3px rgba(196, 181, 253, 0.45),
+    0 4px 14px rgba(139, 92, 246, 0.52);
+  margin-top: -7.5px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease;
+}
+
+input[type="range"].mood-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow:
+    0 0 0 5px rgba(244, 114, 182, 0.32),
+    0 6px 18px rgba(236, 72, 153, 0.56);
+}
+
+input[type="range"].mood-slider::-moz-range-track {
+  height: 9px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #C4B5FD 0%, #F472B6 55%, #FBBF24 100%);
+}
+
+input[type="range"].mood-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #6B4EE6 0%, #EC4899 100%);
+  border: 3px solid #FFFFFF;
+  box-shadow:
+    0 0 0 3px rgba(196, 181, 253, 0.45),
+    0 4px 14px rgba(139, 92, 246, 0.52);
+}
+
+/* =========================================================
+   Professional polish layer (v2) – calmer motion, crisper
+   surfaces, mobile app shell & PWA safe areas
+   ========================================================= */
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overscroll-behavior-y: none;
+  font-feature-settings: "cv11", "ss01";
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+/* Brand gradients stay, endless animation goes: calmer, more premium */
+.text-brand-luminous,
+.prismatic-frame {
+  animation: none;
+}
+
+.btn-luminous::after {
+  animation: none;
+  transform: translateX(-140%);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-luminous:hover::after {
+  transform: translateX(160%);
+}
+
+.glass-card {
+  box-shadow:
+    0 1px 2px rgba(31, 27, 46, 0.04),
+    0 10px 30px -16px rgba(107, 78, 230, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.glass-card-interactive {
+  box-shadow:
+    0 1px 2px rgba(31, 27, 46, 0.04),
+    0 10px 26px -16px rgba(107, 78, 230, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.glass-card-interactive:active {
+  transform: scale(0.985);
+}
+
+/* Mobile: lighter GPU load, fewer decorations behind text */
+@media (max-width: 640px) {
+  .ambient-star {
+    display: none;
+  }
+  .aurora-orb,
+  .bokeh-float {
+    animation: none;
+  }
+  .aurora-orb {
+    filter: blur(56px);
+    opacity: 0.6;
+  }
+}
+
+/* Safe-area aware app shell (installed PWA, notch & home indicator) */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.app-header {
+  height: calc(56px + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media (min-width: 1024px) {
+  .app-header {
+    height: 64px;
+    padding-top: 0;
+  }
+}
+
+.bottom-nav {
+  height: calc(64px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.main-bottom-space {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .main-bottom-space {
+    padding-bottom: 2.5rem;
+  }
+}
+
+.nav-pill {
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translate3d(0, 24px, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetUp 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Installed app: no rubber-band selection on chrome */
+@media (display-mode: standalone) {
+  .app-chrome {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
