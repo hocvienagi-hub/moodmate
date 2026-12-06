@@ -1,5 +1,5 @@
 // Vercel serverless function: GET /api/health
-import { healthPayload } from '../server/moodmateAI';
+import { healthPayload } from '../server/moodmateAI.js';
 
 export default function handler(_req: any, res: any) {
   res.status(200).json(healthPayload());

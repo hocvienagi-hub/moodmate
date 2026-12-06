@@ -1,5 +1,5 @@
 // Vercel serverless function: POST /api/chat
-import { handleChat } from '../server/moodmateAI';
+import { handleChat } from '../server/moodmateAI.js';
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') {
